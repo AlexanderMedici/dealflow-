@@ -11,7 +11,7 @@ services:
       - key: PORT
         value: 10000
       - key: CLIENT_URL
-        value: https://YOUR-STATIC-SITE.onrender.com
+        value: https://management-9rsd.onrender.com
       - key: COOKIE_SAMESITE
         value: none
       - key: COOKIE_SECURE
@@ -28,10 +28,11 @@ services:
         value: "TENURE <no-reply@tenure.local>"
   - type: static
     name: tenure-web
-    buildCommand: npm install && npm --prefix frontend install && npm --prefix frontend run build
-    staticPublishPath: frontend/dist
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
-        value: https://YOUR-API-SERVICE.onrender.com
+        value: https://srv-d6325hh4tr6s73c5utdg.onrender.com
       - key: VITE_SOCKET_URL
-        value: https://YOUR-API-SERVICE.onrender.com
+        value: https://srv-d6325hh4tr6s73c5utdg.onrender.com
