@@ -30,7 +30,7 @@ services:
     name: tenure-web
     rootDir: frontend
     buildCommand: npm install && npm run build
-    staticPublishPath: dist
+    staticPublishPath: ../dist
     envVars:
       - key: VITE_API_URL
         value: https://srv-d6325hh4tr6s73c5utdg.onrender.com
