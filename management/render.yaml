@@ -2,7 +2,7 @@ services:
   - type: web
     name: tenure-api
     env: node
-    rootDir: management/backend
+    rootDir: backend
     buildCommand: npm install
     startCommand: npm run start
     envVars:
@@ -26,9 +26,9 @@ services:
         value: "7"
       - key: SMTP_FROM
         value: "TENURE <no-reply@tenure.local>"
-  - type: static
+  - type: static_site
     name: tenure-web
-    rootDir: management/frontend
+    rootDir: frontend
     buildCommand: npm install && npm run build
     staticPublishPath: dist
     envVars:
