@@ -2,7 +2,7 @@ services:
   - type: web
     name: tenure-api
     env: node
-    rootDir: backend
+    rootDir: management/backend
     buildCommand: npm install
     startCommand: npm run start
     envVars:
@@ -28,9 +28,9 @@ services:
         value: "TENURE <no-reply@tenure.local>"
   - type: static
     name: tenure-web
-    rootDir: frontend
+    rootDir: management/frontend
     buildCommand: npm install && npm run build
-    staticPublishPath: ../dist
+    staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
         value: https://srv-d6325hh4tr6s73c5utdg.onrender.com
