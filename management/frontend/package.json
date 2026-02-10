@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview --host 0.0.0.0 --port $PORT"
+    "preview": "vite preview --host 0.0.0.0 --port $PORT",
+    "start": "serve -s dist -l $PORT"
   },
   "dependencies": {
     "gsap": "^3.12.5",
@@ -15,6 +16,7 @@
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.1.0",
     "react-toastify": "^11.0.5",
+    "serve": "^14.2.4",
     "socket.io-client": "^4.8.3"
   },
   "devDependencies": {
