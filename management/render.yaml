@@ -1,7 +1,7 @@
 services:
   - type: web
     name: tenure-api
-    env: node
+    runtime: node
     rootDir: backend
     buildCommand: npm install
     startCommand: npm run start
@@ -26,8 +26,9 @@ services:
         value: "7"
       - key: SMTP_FROM
         value: "TENURE <no-reply@tenure.local>"
-  - type: static_site
+  - type: web
     name: tenure-web
+    runtime: static
     rootDir: frontend
     buildCommand: npm install && npm run build
     staticPublishPath: dist
