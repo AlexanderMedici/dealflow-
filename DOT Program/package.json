@@ -1,0 +1,12 @@
+{
+  "name": "dot-program",
+  "version": "1.0.0",
+  "description": "FMCSA DOT carrier tracker",
+  "scripts": {
+    "dev": "concurrently --names \"backend,frontend\" --prefix-colors \"blue,green\" \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "start": "concurrently --names \"backend,frontend\" --prefix-colors \"blue,green\" \"npm run start --prefix backend\" \"npm run dev --prefix frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.3"
+  }
+}

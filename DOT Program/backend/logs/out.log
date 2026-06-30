@@ -1,0 +1,13 @@
+2026-06-29T03:28:55: MongoDB connected
+2026-06-29T03:28:56: [Monitor] Baseline set — FMCSA last updated: 2026-06-28, 6:55:26 a.m.
+2026-06-29T03:28:56: [FMCSA] Polling for carriers added in last 24h...
+2026-06-29T03:28:56: Server running on http://localhost:5000
+2026-06-29T03:28:57: [FMCSA] Found 0 total records, filtering for qualified leads...
+2026-06-29T03:28:57: [FMCSA] Saved 0 qualified leads (0 total to raw monitor)
+2026-06-29T03:30:01: [Monitor] No update yet. Last updated: 2026-06-28, 6:55:26 a.m.
+2026-06-29T03:45:02: [Monitor] No update yet. Last updated: 2026-06-28, 6:55:26 a.m.
+2026-06-29T04:00:02: [Monitor] No update yet. Last updated: 2026-06-28, 6:55:26 a.m.
+2026-06-29T04:15:02: [Monitor] No update yet. Last updated: 2026-06-28, 6:55:26 a.m.
+2026-06-29T04:30:02: [Monitor] No update yet. Last updated: 2026-06-28, 6:55:26 a.m.
+2026-06-29T04:45:02: [Monitor] No update yet. Last updated: 2026-06-28, 6:55:26 a.m.
+2026-06-29T05:00:02: [Monitor] No update yet. Last updated: 2026-06-28, 6:55:26 a.m.
