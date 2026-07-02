@@ -1,0 +1,17 @@
+# This repo (origin: dot-program) is only meant to track DOT Program/.
+# Everything else in this folder is an unrelated sibling project sitting
+# on disk — never sweep those in via a future `git add -A` at this level.
+/*
+!/DOT Program/
+!/.gitignore
+
+# Standard ignores — unanchored, so these apply at any depth, including
+# inside DOT Program/ (its own node_modules, .env, build output, logs).
+node_modules/
+.env
+.env.*
+dist/
+build/
+*.log
+logs/
+.claude/

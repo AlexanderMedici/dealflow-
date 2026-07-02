@@ -13,10 +13,14 @@ import carriersRouter from './routes/carriers.js'
 import pipedriveRouter from './routes/pipedrive.js'
 import clientsRouter from './routes/clients.js'
 import rawCarriersRouter from './routes/rawCarriers.js'
+import probeRouter from './routes/probe.js'
+import webhookMockRouter from './routes/webhookMock.js'
 import { pollAndSave, resyncExistingCarriers } from './services/fmcsaService.js'
 import { pushAllQualifiedToPipedrive } from './services/pipedriveService.js'
 import { sendAlerts } from './services/alertService.js'
 import { checkForUpdate } from './services/fmcsaMonitor.js'
+import { probeCycle } from './services/dotProbeService.js'
+import { retrySweep } from './services/webhookDeliveryService.js'
 import Carrier from './models/Carrier.js'
 import Client from './models/Client.js'
 
@@ -40,6 +44,12 @@ app.use('/api/clients', clientsRouter)
 // Raw FMCSA monitor — all records, no filtering, tracks changes over time
 app.use('/api/raw-carriers', rawCarriersRouter)
 
+// Sequential DOT-probe metrics (high-water mark, pending window, delivery latency)
+app.use('/api/probe', probeRouter)
+
+// Stand-in CRM endpoint for local testing until a real CRM webhook URL is wired up
+app.use('/api/webhook-mock', webhookMockRouter)
+
 // Health check — frontend calls this to verify the backend is alive
 // Also returns which integrations are currently active
 app.get('/api/health', (_req, res) => res.json({
@@ -48,6 +58,8 @@ app.get('/api/health', (_req, res) => res.json({
   pipedrive: !!process.env.PIPEDRIVE_API_KEY,       // true if Pipedrive key is set
   email: !!(process.env.ALERT_EMAIL_FROM && process.env.ALERT_EMAIL_TO), // true if email alerts are configured
   sms: !!(process.env.TWILIO_ACCOUNT_SID && process.env.ALERT_SMS_TO),   // true if SMS alerts are configured
+  dotProbe: !!process.env.FMCSA_WEB_KEY,            // true if sequential DOT probing is active
+  crmWebhook: !!process.env.CRM_WEBHOOK_URL,        // true if signed webhook delivery is active
 }))
 
 // ── Startup ───────────────────────────────────────────────
@@ -58,6 +70,9 @@ await checkForUpdate().catch(console.error)
 
 // Pull fresh leads immediately when the server starts
 pollAndSave(24).catch(console.error)
+
+// Run one sequential-probe cycle immediately, then on the schedule below
+probeCycle().catch(err => console.error('[Probe] Startup cycle error:', err.message))
 
 // ── Daily delivery function ───────────────────────────────
 // Called automatically when FMCSA pushes new data.
@@ -138,6 +153,18 @@ cron.schedule('*/15 * * * *', async () => {
 // (address changes, fleet size updates, status changes, etc.)
 cron.schedule('0 2 * * 0', () => {
   resyncExistingCarriers().catch(console.error)
+})
+
+// Sequential DOT-probe cycle — this is the fast path (minutes, not the ~daily
+// Socrata trigger above). Configurable 5-15 min via PROBE_INTERVAL_MINUTES.
+const probeIntervalMinutes = Math.min(15, Math.max(5, Number(process.env.PROBE_INTERVAL_MINUTES) || 10))
+cron.schedule(`*/${probeIntervalMinutes} * * * *`, () => {
+  probeCycle().catch(err => console.error('[Probe] Cycle error:', err.message))
+})
+
+// Every minute: retry any webhook deliveries whose backoff window has elapsed
+cron.schedule('* * * * *', () => {
+  retrySweep().catch(err => console.error('[Webhook] Retry sweep error:', err.message))
 })
 
 app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`))

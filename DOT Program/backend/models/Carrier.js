@@ -109,6 +109,16 @@ const carrierSchema = new mongoose.Schema(
     sentToPipedrive: { type: Boolean, default: false }, // Has this lead been pushed to Pipedrive?
     sentAt:          { type: Date },    // When it was pushed to Pipedrive
 
+    // ── Sequential Probe Detection ─────────────────────────
+    // Set when dotProbeService finds this DOT number via QCMobile before
+    // it shows up in the daily Socrata census file. QCMobile has no
+    // phone/email field, so probe-detected records start with no contact
+    // info — the daily Socrata poll fills phone/email in later via the
+    // normal upsertCarriers() path (matched by dotNumber).
+    detectedAt:      { type: Date },    // When we first confirmed this DOT number exists (any source)
+    detectionSource: { type: String, enum: ['socrata', 'probe'], default: 'socrata' },
+    probeRawData:    { type: mongoose.Schema.Types.Mixed }, // Raw QCMobile payload from the detecting probe
+
     rawData: { type: mongoose.Schema.Types.Mixed }, // Full original FMCSA record (for debugging)
   },
   { timestamps: true } // Adds createdAt and updatedAt automatically
